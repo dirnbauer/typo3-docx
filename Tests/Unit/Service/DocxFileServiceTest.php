@@ -189,7 +189,7 @@ final class DocxFileServiceTest extends UnitTestCase
         $file->method('getStorage')->willReturn($storage);
         $backendUser = self::createStub(BackendUserAuthentication::class);
         $backendUser->method('isAdmin')->willReturn(false);
-        $backendUser->method('check')->willReturn(false);
+        $storage->method('getEvaluatePermissions')->willReturn(false);
         $GLOBALS['BE_USER'] = $backendUser;
 
         $service = new DocxFileService(self::createStub(ResourceFactory::class));
@@ -197,6 +197,29 @@ final class DocxFileServiceTest extends UnitTestCase
         $this->expectException(DocxEditorException::class);
         $this->expectExceptionCode(403);
         $service->assertCanRead($file);
+    }
+
+    #[Test]
+    #[DataProvider('permissionCases')]
+    public function editorNeedsBothPermissionEvaluationAndAnAllowedAction(bool $evaluate, bool $allowed, bool $expected): void
+    {
+        $GLOBALS['BE_USER'] = self::createStub(BackendUserAuthentication::class);
+        $storage = self::createStub(ResourceStorage::class);
+        $storage->method('getEvaluatePermissions')->willReturn($evaluate);
+        $storage->method('checkFileActionPermission')->willReturn($allowed);
+        $file = self::createStub(File::class);
+        $file->method('getStorage')->willReturn($storage);
+        $service = new DocxFileService(self::createStub(ResourceFactory::class));
+
+        self::assertSame($expected, $service->canWrite($file));
+    }
+
+    /** @return iterable<string, array{bool, bool, bool}> */
+    public static function permissionCases(): iterable
+    {
+        yield 'allowed' => [true, true, true];
+        yield 'outside mount' => [true, false, false];
+        yield 'unchecked storage' => [false, true, false];
     }
 
     #[Test]
@@ -208,7 +231,7 @@ final class DocxFileServiceTest extends UnitTestCase
         $file->method('getStorage')->willReturn($storage);
         $backendUser = self::createStub(BackendUserAuthentication::class);
         $backendUser->method('isAdmin')->willReturn(false);
-        $backendUser->method('check')->willReturn(false);
+        $storage->method('getEvaluatePermissions')->willReturn(false);
         $GLOBALS['BE_USER'] = $backendUser;
 
         self::assertFalse((new DocxFileService(self::createStub(ResourceFactory::class)))->canWrite($file));

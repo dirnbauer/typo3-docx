@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 2.5.5 — 2026-12-21
+
+- Respect TYPO3 file mounts and denied FAL actions when opening, saving and creating documents. Require active permission evaluation for non-admin editors.
+- Listen on the folder picker modal for Save As selections across frame boundaries.
+
 ## 2.5.4 — 2026-10-26
 
 - An unchanged WebP picture no longer comes back from Word as a replaced picture: Word saves WebP back as PNG, so the export now embeds every WebP as a JPEG copy (PNG when it has transparency), which Word keeps byte for byte. The file in TYPO3 stays a WebP; animated WebPs are embedded as they are.

@@ -89,7 +89,9 @@ function openFolderBrowser() {
   if (app.dataset.defaultFolderIdentifier) {
     url.searchParams.set('identifier', app.dataset.defaultFolderIdentifier);
   }
-  Modal.advanced({ type: Modal.types.iframe, content: url.toString(), size: Modal.sizes.large });
+  // The folder picker belongs to the top-level modal, outside the editor iframe.
+  const picker = Modal.advanced({ type: Modal.types.iframe, content: url.toString(), size: Modal.sizes.large });
+  picker.addEventListener('typo3:element-browser:message', (event) => onFolderPicked(event.detail));
 }
 
 /** A modal with one text field; resolves to the name, or null when cancelled. */
@@ -213,7 +215,6 @@ if (app) {
       action();
     }
   });
-  document.addEventListener('typo3:element-browser:message', (event) => onFolderPicked(event.detail));
   window.addEventListener('message', (event) => {
     if (MessageUtility.verifyOrigin(event.origin)) {
       onFolderPicked(event.data);

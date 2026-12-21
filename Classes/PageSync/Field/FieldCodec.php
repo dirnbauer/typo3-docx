@@ -239,7 +239,7 @@ final readonly class FieldCodec
             $result[] = $block;
         }
 
-        return $result;
+        return array_values($result);
     }
 
     /**

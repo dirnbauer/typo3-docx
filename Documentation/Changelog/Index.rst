@@ -9,6 +9,12 @@ Changelog
 The full history is kept in
 `CHANGELOG.md <https://github.com/dirnbauer/typo3-docx/blob/main/CHANGELOG.md>`__.
 
+2.5.5
+=====
+
+*   Respect the TYPO3 file permission result and require active checks for editors.
+*   Handle Save As folder selections on the picker modal.
+
 2.5.4
 =====
 

@@ -177,12 +177,14 @@ final readonly class DocxFileService
     {
         $storage = $file->getStorage();
         $backendUser = $this->getBackendUser();
-        if (!$backendUser->isAdmin() && !$backendUser->check($action, $storage->getUid() . ':')) {
+        if (!$backendUser->isAdmin() && !$storage->getEvaluatePermissions()) {
             throw new DocxEditorException('error.noStorageAccess.' . $action, 403);
         }
 
         try {
-            $storage->checkFileActionPermission($action, $file);
+            if (!$storage->checkFileActionPermission($action, $file)) {
+                throw new DocxEditorException('error.noFileAccess.' . $action, 403);
+            }
         } catch (InsufficientFileAccessPermissionsException $exception) {
             throw new DocxEditorException('error.noFileAccess.' . $action, 403, previous: $exception);
         }
@@ -192,7 +194,7 @@ final readonly class DocxFileService
     {
         $storage = $folder->getStorage();
         $backendUser = $this->getBackendUser();
-        if (!$backendUser->isAdmin() && !$backendUser->check('write', $storage->getUid() . ':')) {
+        if (!$backendUser->isAdmin() && !$storage->getEvaluatePermissions()) {
             throw new DocxEditorException('error.noStorageAccess.write', 403);
         }
         if (!$folder->checkActionPermission('write')) {
