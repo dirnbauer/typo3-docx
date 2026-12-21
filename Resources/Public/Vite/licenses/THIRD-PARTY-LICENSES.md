@@ -1182,7 +1182,7 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-## fast-xml-parser - 5.11.2 (MIT)
+## fast-xml-parser - 5.12.1 (MIT)
 
 MIT License
 
@@ -1230,7 +1230,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## is-unsafe - 2.0.2 (MIT)
+## is-unsafe - 2.0.3 (MIT)
 
 MIT License
 
@@ -1418,7 +1418,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-## xml-naming - 0.3.0 (MIT)
+## xml-naming - 0.3.1 (MIT)
 
 MIT License
 

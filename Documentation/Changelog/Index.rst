@@ -9,6 +9,11 @@ Changelog
 The full history is kept in
 `CHANGELOG.md <https://github.com/dirnbauer/typo3-docx/blob/main/CHANGELOG.md>`__.
 
+2.5.6
+=====
+
+*   Rebuild the editor with the updated Vite, WebSocket and XML dependencies.
+
 2.5.5
 =====
 

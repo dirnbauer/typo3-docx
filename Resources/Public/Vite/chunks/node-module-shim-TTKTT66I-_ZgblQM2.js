@@ -1,0 +1,1 @@
+function e(e){let t=function(){let e=globalThis.process;if(typeof e?.getBuiltinModule==`function`)return e.getBuiltinModule(`module`)}();if(!t)throw Error("createRequire is unavailable: this build reaches Node's `module` through process.getBuiltinModule, which needs Node 20.16+ or 22.3+.");return t.createRequire(e)}export{e as createRequire};

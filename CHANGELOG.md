@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented in this file.
 
+## 2.5.6 — 2026-12-21
+
+- Rebuild the editor with the updated Vite, WebSocket and XML dependencies.
+
 ## 2.5.5 — 2026-12-21
 
 - Respect TYPO3 file mounts and denied FAL actions when opening, saving and creating documents. Require active permission evaluation for non-admin editors.
