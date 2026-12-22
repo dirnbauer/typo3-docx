@@ -498,7 +498,7 @@
     </unit>
     <unit id="ui.edit.hint">
       <segment>
-        <source>Every framed block is a content element of the page, every inner frame one of its fields. Edit the text inside the frames, write new sections between them, delete or reorder whole elements — Save shows exactly what will change in TYPO3 before anything is written.</source>
+        <source>Every framed block is a content element of the page, and every inner frame is one of its fields. Edit text inside the frames, add new sections between them, or delete and reorder whole elements. Save shows what will change in TYPO3 before anything is written.</source>
       </segment>
     </unit>
     <unit id="ui.edit.save">
@@ -523,7 +523,7 @@
     </unit>
     <unit id="ui.edit.skipped">
       <segment>
-        <source>{count, plural, one {# element is} other {# elements are}} in a container or in a column the page layout does not show; edit {count, plural, one {it} other {them}} in the Page module.</source>
+        <source>{count, plural, one {# element is} other {# elements are}} in a container or in a column the page layout does not show. Edit {count, plural, one {it} other {them}} in the Page module.</source>
       </segment>
     </unit>
     <unit id="ui.upload.dirtyTitle">
@@ -828,7 +828,7 @@
     </unit>
     <unit id="settings.pictureResolution">
       <segment>
-        <source>Picture resolution (ppi): exported pictures are embedded as a copy with this many pixels per inch at the size Word shows them (at most the text width) — 150 is what Word calls "Web", 220 "Print". Unchanged pictures come back as the same file; 0 embeds the stored files.</source>
+        <source>Picture resolution (ppi): exported pictures are embedded as copies at this resolution for their display size in Word (up to text width). Word calls 150 "Web" and 220 "Print". Unchanged pictures come back as the same file; 0 embeds the stored files.</source>
       </segment>
     </unit>
     <unit id="settings.pictureMaxEdge">

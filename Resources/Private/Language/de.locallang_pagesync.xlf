@@ -352,7 +352,7 @@
     <unit id="plan.message.noManifest">
       <segment>
         <source>This document was not exported from TYPO3: everything in it is imported as new content.</source>
-        <target>Dieses Dokument wurde nicht aus TYPO3 exportiert: sein gesamter Inhalt wird als neuer Inhalt importiert.</target>
+        <target>Dieses Dokument wurde nicht aus TYPO3 exportiert: Sein gesamter Inhalt wird als neuer Inhalt importiert.</target>
       </segment>
     </unit>
     <unit id="plan.message.untrustedManifest">
@@ -382,7 +382,7 @@
     <unit id="plan.message.connectedTranslation">
       <segment>
         <source>This translation follows the default language: new elements are added there, not here.</source>
-        <target>Diese Übersetzung folgt der Standardsprache: neue Elemente werden dort angelegt, nicht hier.</target>
+        <target>Diese Übersetzung folgt der Standardsprache: Neue Elemente werden dort angelegt, nicht hier.</target>
       </segment>
     </unit>
     <unit id="plan.message.contentOutsideFields">
@@ -394,19 +394,19 @@
     <unit id="plan.message.noType">
       <segment>
         <source>No content element you may create here fits this part.</source>
-        <target>Kein Inhaltselement, das Sie hier anlegen dürfen, passt zu diesem Abschnitt.</target>
+        <target>Kein Content-Element, das Sie hier anlegen dürfen, passt zu diesem Abschnitt.</target>
       </segment>
     </unit>
     <unit id="plan.message.recognisedBy.bookmark">
       <segment>
         <source>Recognised by its bookmark — its content control was removed in Word.</source>
-        <target>An seinem Lesezeichen erkannt – sein Inhaltssteuerelement wurde in Word entfernt.</target>
+        <target>Über das Lesezeichen erkannt – das Inhaltssteuerelement wurde in Word entfernt.</target>
       </segment>
     </unit>
     <unit id="plan.message.recognisedBy.fingerprint">
       <segment>
         <source>Recognised by its text — its content control was removed in Word.</source>
-        <target>An seinem Text erkannt – sein Inhaltssteuerelement wurde in Word entfernt.</target>
+        <target>Über den Text erkannt – das Inhaltssteuerelement wurde in Word entfernt.</target>
       </segment>
     </unit>
     <unit id="jev.context">
@@ -484,7 +484,7 @@
     <unit id="cli.decidedBy.editor">
       <segment>
         <source>chosen by the editor</source>
-        <target>vom Redakteur gewählt</target>
+        <target>von der Redaktion gewählt</target>
       </segment>
     </unit>
     <unit id="cli.needsReview">
@@ -598,7 +598,7 @@
     <unit id="ui.edit.hint">
       <segment>
         <source>Every framed block is a content element of the page, every inner frame one of its fields. Edit the text inside the frames, write new sections between them, delete or reorder whole elements — Save shows exactly what will change in TYPO3 before anything is written.</source>
-        <target>Jeder umrahmte Block ist ein Inhaltselement der Seite, jeder innere Rahmen eines seiner Felder. Bearbeiten Sie den Text in den Rahmen, schreiben Sie neue Abschnitte dazwischen, löschen oder verschieben Sie ganze Elemente – Speichern zeigt genau, was sich in TYPO3 ändern wird, bevor etwas geschrieben wird.</target>
+        <target>Jeder umrahmte Block ist ein Content-Element der Seite, jeder innere Rahmen eines seiner Felder. Bearbeiten Sie den Text in den Rahmen, fügen Sie neue Abschnitte dazwischen ein oder löschen und verschieben Sie ganze Elemente. Beim Speichern sehen Sie genau, was sich in TYPO3 ändert, bevor die Änderungen übernommen werden.</target>
       </segment>
     </unit>
     <unit id="ui.edit.save">
@@ -628,7 +628,7 @@
     <unit id="ui.edit.skipped">
       <segment>
         <source>{count, plural, one {# element is} other {# elements are}} in a container or in a column the page layout does not show; edit {count, plural, one {it} other {them}} in the Page module.</source>
-        <target>{count, plural, one {# Element liegt} other {# Elemente liegen}} in Containern oder in Spalten, die das Seitenlayout nicht zeigt; bearbeiten Sie {count, plural, one {es} other {sie}} im Seitenmodul.</target>
+        <target>{count, plural, one {# Element liegt} other {# Elemente liegen}} in Containern oder in Spalten, die das Seitenlayout nicht zeigt. Bearbeiten Sie {count, plural, one {es} other {sie}} im Seitenmodul.</target>
       </segment>
     </unit>
     <unit id="ui.upload.dirtyTitle">
@@ -664,7 +664,7 @@
     <unit id="ui.new.intro">
       <segment>
         <source>The document is split into content elements that fit its structure: headings, paragraphs, lists, tables, pictures and quotes. You review every element and its content type before the pages are created.</source>
-        <target>Das Dokument wird in Inhaltselemente zerlegt, die zu seiner Struktur passen: Überschriften, Absätze, Listen, Tabellen, Bilder und Zitate. Sie prüfen jedes Element und seinen Inhaltstyp, bevor die Seiten angelegt werden.</target>
+        <target>Das Dokument wird in Content-Elemente zerlegt, die zu seiner Struktur passen: Überschriften, Absätze, Listen, Tabellen, Bilder und Zitate. Sie prüfen jedes Element und seinen Inhaltstyp, bevor die Seiten angelegt werden.</target>
       </segment>
     </unit>
     <unit id="ui.new.file">
@@ -688,7 +688,7 @@
     <unit id="ui.new.split.none">
       <segment>
         <source>One page — its title is the first heading 1</source>
-        <target>Eine Seite – ihr Titel ist die erste Überschrift 1</target>
+        <target>Eine Seite – der Titel ist die erste Überschrift 1</target>
       </segment>
     </unit>
     <unit id="ui.new.split.h1">
@@ -850,7 +850,7 @@
     <unit id="ui.review.missingRequired">
       <segment>
         <source>Required fields left empty: %s</source>
-        <target>Leer bleibende Pflichtfelder: %s</target>
+        <target>Leere Pflichtfelder: %s</target>
       </segment>
     </unit>
     <unit id="ui.review.conflictLegend">
@@ -964,7 +964,7 @@
     <unit id="ui.error.response">
       <segment>
         <source>The server gave no usable answer.</source>
-        <target>Der Server hat keine verwertbare Antwort gegeben.</target>
+        <target>Der Server hat keine verwertbare Antwort geliefert.</target>
       </segment>
     </unit>
     <unit id="error.invalidRequest">
@@ -982,7 +982,7 @@
     <unit id="settings.newPagesHidden">
       <segment>
         <source>New pages hidden: pages created from a Word document start hidden, for review before they go online.</source>
-        <target>Neue Seiten verborgen: Aus einem Word-Dokument angelegte Seiten beginnen verborgen, zur Prüfung vor der Veröffentlichung.</target>
+        <target>Neue Seiten verborgen: Aus einem Word-Dokument angelegte Seiten werden zunächst verborgen angelegt, damit Sie sie vor der Veröffentlichung prüfen können.</target>
       </segment>
     </unit>
     <unit id="settings.maxUploadMegabytes">
@@ -994,19 +994,19 @@
     <unit id="settings.pictureResolution">
       <segment>
         <source>Picture resolution (ppi): exported pictures are embedded as a copy with this many pixels per inch at the size Word shows them (at most the text width) — 150 is what Word calls "Web", 220 "Print". Unchanged pictures come back as the same file; 0 embeds the stored files.</source>
-        <target>Bildauflösung (ppi): Exportierte Bilder werden als Kopie mit so vielen Pixeln pro Zoll eingebettet, wie Word sie anzeigt (höchstens in Textbreite) – 150 nennt Word „Web“, 220 „Drucken“. Unveränderte Bilder kommen als dieselbe Datei zurück; 0 bettet die gespeicherten Dateien ein.</target>
+        <target>Bildauflösung (ppi): Exportierte Bilder werden als Kopie in dieser Auflösung für ihre Anzeigegröße in Word eingebettet (höchstens in Textbreite). Word nennt 150 „Web“ und 220 „Drucken“. Unveränderte Bilder bleiben dieselbe Datei; 0 bettet die Originaldateien ein.</target>
       </segment>
     </unit>
     <unit id="settings.pictureMaxEdge">
       <segment>
         <source>Longest picture edge (px): no exported picture is embedded with a longer edge; 0 for no limit.</source>
-        <target>Längste Bildkante (px): Kein exportiertes Bild wird mit einer längeren Kante eingebettet; 0 für keine Grenze.</target>
+        <target>Längste Bildkante (px): Kein exportiertes Bild wird mit einer längeren Kante eingebettet; 0 für kein Limit.</target>
       </segment>
     </unit>
     <unit id="settings.wordTemplate">
       <segment>
         <source>Word template: an EXT: or project path to a .dotx or .docx whose styles exported documents use (fonts, colours, heading styles). Empty for the built-in template.</source>
-        <target>Word-Vorlage: EXT:- oder Projektpfad zu einer .dotx- oder .docx-Datei, deren Formatvorlagen exportierte Dokumente verwenden (Schriften, Farben, Überschriften). Leer für die eingebaute Vorlage.</target>
+        <target>Word-Vorlage: EXT:- oder Projektpfad zu einer .dotx- oder .docx-Datei, deren Formatvorlagen exportierte Dokumente verwenden (Schriften, Farben, Überschriften). Leer für die integrierte Vorlage.</target>
       </segment>
     </unit>
     <unit id="settings.excludedContentTypes">

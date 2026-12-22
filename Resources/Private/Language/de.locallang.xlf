@@ -34,7 +34,7 @@
     <unit id="editor.saveAs">
       <segment>
         <source>Save as…</source>
-        <target>Speichern unter…</target>
+        <target>Speichern unter …</target>
       </segment>
     </unit>
     <unit id="editor.saveAs.title">
@@ -328,7 +328,7 @@
     <unit id="error.missingSession">
       <segment>
         <source>The editing session is missing.</source>
-        <target>Die Bearbeitungssitzung fehlt.</target>
+        <target>Die Bearbeitungs-Session fehlt.</target>
       </segment>
     </unit>
     <unit id="error.invalidResponse">
