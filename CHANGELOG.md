@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 2.5.7 — 2026-12-23
+
+### Changed
+
+- Use consistent German terms in the editor and PageSync, and break up long PageSync descriptions.
+
 ## 2.5.6 — 2026-12-21
 
 - Rebuild the editor with the updated Vite, WebSocket and XML dependencies.

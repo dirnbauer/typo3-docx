@@ -9,6 +9,11 @@ Changelog
 The full history is kept in
 `CHANGELOG.md <https://github.com/dirnbauer/typo3-docx/blob/main/CHANGELOG.md>`__.
 
+2.5.7
+=====
+
+*   Use consistent German terms in the editor and PageSync, and break up long PageSync descriptions.
+
 2.5.6
 =====
 
