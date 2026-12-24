@@ -10,10 +10,10 @@
     "test:build": "node --test Build/Tests/*.test.js"
   },
   "dependencies": {
-    "@docx-editor.dev/core": "~2.32.0",
-    "@docx-editor.dev/fonts": "~2.32.0",
-    "@docx-editor.dev/i18n": "~2.32.0",
-    "@docx-editor.dev/vue": "~2.32.0",
+    "@docx-editor.dev/core": "~2.46.0",
+    "@docx-editor.dev/fonts": "~2.46.0",
+    "@docx-editor.dev/i18n": "~2.46.0",
+    "@docx-editor.dev/vue": "~2.46.0",
     "fflate": "^0.8.3",
     "vue": "^3.5.44"
   },

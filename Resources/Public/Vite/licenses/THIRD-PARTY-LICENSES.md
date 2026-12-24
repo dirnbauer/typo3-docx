@@ -2,7 +2,7 @@
 
 The app bundles dependencies which contain the following licenses:
 
-## @docx-editor.dev/core - 2.32.0 (Apache-2.0)
+## @docx-editor.dev/core - 2.46.0 (Apache-2.0)
 
 Apache License
                            Version 2.0, January 2004
@@ -192,7 +192,7 @@ Apache License
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2026 EigenPal Inc.
+   Copyright 2026 Eigenpal, Inc.
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -206,16 +206,17 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-## @docx-editor.dev/fonts - 2.32.0 (Apache-2.0 AND OFL-1.1 AND LicenseRef-GUST-Font-License)
+## @docx-editor.dev/fonts - 2.46.0 (Apache-2.0 AND OFL-1.1 AND LicenseRef-GUST-Font-License)
 
 This Apache-2.0 license covers this package's own code only.
 
-The font binaries under `assets/` are NOT Apache-2.0, and they are not all under
-one license. Carlito, Caladea and the Liberation family are under the SIL Open
-Font License 1.1. TeX Gyre Adventor is under the GUST Font License, which has no
-SPDX identifier of its own; its operative terms are the LaTeX Project Public
-License 1.3c or, at your option, any later version. Every one of those texts
-ships alongside the binaries in `licenses/`.
+The font binaries under `assets/` carry their own licenses, and they are not all
+under one license. Carlito and the Liberation family are under the SIL Open Font
+License 1.1. Caladea is under the Apache License 2.0, as stated in its own
+`licenses/LICENSE-Caladea.txt`. TeX Gyre Adventor is under the GUST Font
+License, which has no SPDX identifier of its own; its operative terms are the
+LaTeX Project Public License 1.3c or, at your option, any later version. Every
+one of those texts ships alongside the binaries in `licenses/`.
 
 -------------------------------------------------------------------------------
 
@@ -407,7 +408,7 @@ ships alongside the binaries in `licenses/`.
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2026 EigenPal Inc.
+   Copyright 2026 Eigenpal, Inc.
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -421,7 +422,7 @@ ships alongside the binaries in `licenses/`.
    See the License for the specific language governing permissions and
    limitations under the License.
 
-## @docx-editor.dev/i18n - 2.32.0 (Apache-2.0)
+## @docx-editor.dev/i18n - 2.46.0 (Apache-2.0)
 
 Apache License
                            Version 2.0, January 2004
@@ -611,7 +612,7 @@ Apache License
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2026 EigenPal Inc.
+   Copyright 2026 Eigenpal, Inc.
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -625,7 +626,7 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-## @docx-editor.dev/vue - 2.32.0 (Apache-2.0)
+## @docx-editor.dev/vue - 2.46.0 (Apache-2.0)
 
 Apache License
                            Version 2.0, January 2004
@@ -815,7 +816,7 @@ Apache License
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2026 EigenPal Inc.
+   Copyright 2026 Eigenpal, Inc.
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -833,7 +834,7 @@ Apache License
 
 The package ships no licence text; its package.json declares MIT (source: git+https://github.com/nodable/val-parsers.git).
 
-## @vue/reactivity - 3.5.44 (MIT)
+## @vue/reactivity - 3.5.48 (MIT)
 
 The MIT License (MIT)
 
@@ -857,7 +858,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-## @vue/runtime-core - 3.5.44 (MIT)
+## @vue/runtime-core - 3.5.48 (MIT)
 
 The MIT License (MIT)
 
@@ -881,7 +882,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-## @vue/runtime-dom - 3.5.44 (MIT)
+## @vue/runtime-dom - 3.5.48 (MIT)
 
 The MIT License (MIT)
 
@@ -905,7 +906,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-## @vue/shared - 3.5.44 (MIT)
+## @vue/shared - 3.5.48 (MIT)
 
 The MIT License (MIT)
 
@@ -978,7 +979,7 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## emf-converter - 2.0.2 (Apache-2.0)
+## emf-converter - 5.0.14 (Apache-2.0)
 
 Apache License
                            Version 2.0, January 2004
@@ -1182,7 +1183,7 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-## fast-xml-parser - 5.12.1 (MIT)
+## fast-xml-parser - 5.12.2 (MIT)
 
 MIT License
 
@@ -1206,7 +1207,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## fflate - 0.8.3 (MIT)
+## fflate - 0.8.4 (MIT)
 
 MIT License
 
@@ -1230,7 +1231,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## is-unsafe - 2.0.3 (MIT)
+## is-unsafe - 2.0.4 (MIT)
 
 MIT License
 
@@ -1253,28 +1254,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-## orderedmap - 2.1.1 (MIT)
-
-Copyright (C) 2016 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 
 ## pako - 1.0.11 ((MIT AND Zlib))
 
@@ -1324,28 +1303,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## prosemirror-model - 1.25.12 (MIT)
-
-Copyright (C) 2015-2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
 ## strnum - 2.5.1 (MIT)
 
 MIT License
@@ -1394,7 +1351,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## vue - 3.5.44 (MIT)
+## vue - 3.5.48 (MIT)
 
 The MIT License (MIT)
 

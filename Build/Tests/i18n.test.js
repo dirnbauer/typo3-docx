@@ -31,7 +31,8 @@ test('the German catalogue translates every English key', () => {
 
 test('the German catalogue keeps the ICU placeholders of the English source', () => {
   for (const [path, value] of leaves(de)) {
-    const placeholders = (text) => [...text.matchAll(/\{(\w+)/g)].map((match) => match[1]).sort();
+    // A plural branch such as "=0 {No grammar issues.}" contains translated text.
+    const placeholders = (text) => [...text.matchAll(/\{(\w+)\s*(?=[,}])/g)].map((match) => match[1]).sort();
     assert.deepEqual(placeholders(value), placeholders(lookup(en, path)), path);
   }
 });

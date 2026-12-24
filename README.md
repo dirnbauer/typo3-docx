@@ -255,9 +255,10 @@ commit `Resources/Public/Vite/`; CI fails on drift. CSS in
 GPL-2.0-or-later.
 
 The editor bundle (`Resources/Public/Vite/`) contains the Apache-2.0 packages
-`@docx-editor.dev/core`, `/vue`, `/i18n` and `/fonts` (2.21), Vue (MIT) and
+`@docx-editor.dev/core`, `/vue`, `/i18n` and `/fonts` (2.46.0), Vue (MIT) and
 their dependencies (MIT, Apache-2.0, MIT AND Zlib); the fonts are under
-the SIL Open Font License 1.1 (Liberation, Carlito, Caladea) and the GUST Font
+the SIL Open Font License 1.1 (Liberation, Carlito, Selawik and Noto),
+Apache-2.0 (Caladea) and the GUST Font
 License (TeX Gyre Adventor), HarfBuzz under its MIT-style licence. The licence
 texts ship next to them in `Resources/Public/Vite/licenses/`:
 `THIRD-PARTY-LICENSES.md` (every bundled package with its licence text), the

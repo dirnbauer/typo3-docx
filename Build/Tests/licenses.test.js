@@ -117,7 +117,11 @@ test('the fonts and the text shaper ship with their licences', () => {
   const assets = readdirSync(join(VITE, 'assets'));
   const licenses = new Set(readdirSync(join(VITE, 'licenses/fonts')));
   const byFamily = [
-    [/^Caladea-/, ['OFL-Caladea.txt']],
+    [/^Caladea-/, ['LICENSE-Caladea.txt']],
+    [/^Selawik-/, ['OFL-Selawik.txt']],
+    [/^NotoSansArabic-/, ['NotoSansArabic-OFL.txt']],
+    [/^NotoSansMath-/, ['NotoSansMath-OFL.txt']],
+    [/^NotoSansSymbols2-/, ['NotoSansSymbols2-OFL.txt']],
     [/^Carlito-/, ['OFL-Carlito.txt']],
     [/^Liberation/, ['LICENSE-Liberation.txt']],
     [/^TeXGyre/, ['GUST-FONT-LICENSE.txt', 'LPPL-1.3c.txt']],

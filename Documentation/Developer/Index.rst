@@ -82,7 +82,7 @@ serializer — never through a "new document" export — which is why content
 controls, bookmarks, custom XML parts and custom properties survive.
 
 Only Apache-2.0 packages are used: ``@docx-editor.dev/core``, ``/vue``,
-``/i18n`` and ``/fonts`` (fonts under SIL OFL 1.1 and GUST). The review
+``/i18n`` and ``/fonts`` (fonts under SIL OFL 1.1, Apache-2.0 and GUST). The review
 module, comment rail, collaboration and PDF export live in the commercial
 ``@docx-editor.dev/pro`` and ``@docx-editor.dev/editor-api``; the Review menu
 therefore keeps only paragraph marks and forms protection, and the toolbar

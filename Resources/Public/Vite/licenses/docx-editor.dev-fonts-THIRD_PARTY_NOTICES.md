@@ -19,10 +19,17 @@ This package also ships prebuilt third-party assets that are not esbuild inputs,
 so they cannot appear below. Their licenses travel with the package in
 `licenses/`:
 
+- `licenses/EMOJI-NOTICES.txt`
 - `licenses/GUST-FONT-LICENSE.txt`
+- `licenses/LICENSE-Caladea.txt`
 - `licenses/LICENSE-Liberation.txt`
 - `licenses/LPPL-1.3c.txt`
-- `licenses/OFL-Caladea.txt`
+- `licenses/NotoEmoji-OFL.txt`
+- `licenses/NotoSansArabic-OFL.txt`
+- `licenses/NotoSansMath-OFL.txt`
+- `licenses/NotoSansSymbols2-OFL.txt`
 - `licenses/OFL-Carlito.txt`
+- `licenses/OFL-Selawik.txt`
+- `licenses/TwemojiMozilla-LICENSE.md`
 
 No third-party code is bundled into this package.

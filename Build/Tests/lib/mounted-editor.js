@@ -18,12 +18,16 @@ export async function buildMount() {
   const outDir = mkdtempSync(join(tmpdir(), 'webcon-docx-editor-test-'));
   await build({
     configFile: false,
+    base: '',
     root: ROOT,
     logLevel: 'silent',
     publicDir: false,
     plugins: [vue()],
     resolve: { alias: [{ find: /^vue$/, replacement: 'vue/dist/vue.runtime.esm-bundler.js' }] },
     define: {
+      // The Vue editor reuses a browser MessageChannel indefinitely. Exercise
+      // its timer fallback so the Node test process can exit after unmount.
+      MessageChannel: 'undefined',
       'process.env.NODE_ENV': JSON.stringify('production'),
       __VUE_OPTIONS_API__: 'false',
       __VUE_PROD_DEVTOOLS__: 'false',
