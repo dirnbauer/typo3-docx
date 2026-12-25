@@ -265,12 +265,4 @@ final class BlockAssembler
             static fn(Inline $inline): bool => !$inline instanceof Text || $inline->text !== '',
         ));
     }
-
-    /**
-     * @param list<Inline> $inlines
-     */
-    public static function textOf(array $inlines): string
-    {
-        return PlainText::ofInlines($inlines);
-    }
 }

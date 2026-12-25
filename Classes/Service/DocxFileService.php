@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Webconsulting\DocxEditor\Service;
 
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Resource\Enum\DuplicationBehavior;
 use TYPO3\CMS\Core\Resource\Exception as ResourceException;
@@ -24,6 +26,7 @@ final readonly class DocxFileService
 
     public function __construct(
         private ResourceFactory $resourceFactory,
+        private LoggerInterface $logger = new NullLogger(),
     ) {}
 
     public function isDocxFile(File $file): bool
@@ -102,21 +105,42 @@ final readonly class DocxFileService
         $this->assertCanWriteFolder($folder);
         $fileName = $this->normalizeDocxFileName($fileName);
 
-        $temporaryFile = GeneralUtility::tempnam('docx_editor_');
-        if (file_put_contents($temporaryFile, $binary) === false) {
-            throw new DocxEditorException('error.uploadPreparation', 500);
-        }
-
+        $temporaryFile = null;
         try {
+            $temporaryFile = GeneralUtility::tempnam('docx_editor_');
+            $written = @file_put_contents($temporaryFile, $binary);
+            if ($written !== strlen($binary)) {
+                $this->logger->error('Failed to write temporary DOCX file for {fileName}.', [
+                    'fileName' => $fileName,
+                    'expectedBytes' => strlen($binary),
+                    'writtenBytes' => $written,
+                ]);
+                throw new DocxEditorException('error.uploadPreparation', 500);
+            }
+
             $file = $folder->getStorage()->addFile($temporaryFile, $folder, $fileName, DuplicationBehavior::RENAME);
+        } catch (DocxEditorException $exception) {
+            throw $exception;
         } catch (ResultException $exception) {
             // FAL's consistency check: the bytes are not a Word document.
             throw new DocxEditorException('error.invalidDocx', 415, previous: $exception);
         } catch (ResourceException $exception) {
-            throw new DocxEditorException('error.storageRejected', 400, [$exception->getMessage()], $exception);
+            $this->logger->warning('FAL storage rejected DOCX upload for {fileName}: {message}', [
+                'fileName' => $fileName,
+                'message' => $exception->getMessage(),
+                'exception' => $exception,
+            ]);
+            throw new DocxEditorException('error.storageRejected', 400, previous: $exception);
+        } catch (\Throwable $exception) {
+            $this->logger->error('Unexpected failure preparing DOCX file {fileName}: {message}', [
+                'fileName' => $fileName,
+                'message' => $exception->getMessage(),
+                'exception' => $exception,
+            ]);
+            throw new DocxEditorException('error.uploadPreparation', 500, previous: $exception);
         } finally {
-            if (is_file($temporaryFile)) {
-                unlink($temporaryFile);
+            if (is_string($temporaryFile) && is_file($temporaryFile)) {
+                GeneralUtility::unlink_tempfile($temporaryFile);
             }
         }
 

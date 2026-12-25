@@ -595,12 +595,4 @@ final readonly class FieldCodec
 
         return $space === false ? $value : substr($value, 0, $space);
     }
-
-    /**
-     * @param list<Inline> $inlines
-     */
-    public static function inlineText(array $inlines): string
-    {
-        return self::collapse(PlainText::ofInlines($inlines));
-    }
 }

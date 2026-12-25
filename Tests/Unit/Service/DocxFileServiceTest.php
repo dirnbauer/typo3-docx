@@ -6,7 +6,9 @@ namespace Webconsulting\DocxEditor\Tests\Unit\Service;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Resource\Exception as ResourceException;
 use TYPO3\CMS\Core\Resource\Exception\InsufficientFileAccessPermissionsException;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\Folder;
@@ -165,10 +167,12 @@ final class DocxFileServiceTest extends UnitTestCase
     #[Test]
     public function assertCanReadPassesForAdminsWithStorageReadAccess(): void
     {
-        $storage = self::createStub(ResourceStorage::class);
-        $storage->method('getUid')->willReturn(1);
-        $storage->method('checkFileActionPermission')->willReturn(true);
         $file = self::createStub(File::class);
+        $storage = $this->createMock(ResourceStorage::class);
+        $storage->expects($this->once())
+            ->method('checkFileActionPermission')
+            ->with('read', $file)
+            ->willReturn(true);
         $file->method('getStorage')->willReturn($storage);
         $backendUser = self::createStub(BackendUserAuthentication::class);
         $backendUser->method('isAdmin')->willReturn(true);
@@ -176,8 +180,6 @@ final class DocxFileServiceTest extends UnitTestCase
 
         $service = new DocxFileService(self::createStub(ResourceFactory::class));
         $service->assertCanRead($file);
-
-        $this->addToAssertionCount(1);
     }
 
     #[Test]
@@ -223,18 +225,53 @@ final class DocxFileServiceTest extends UnitTestCase
     }
 
     #[Test]
-    public function canWriteReturnsFalseInsteadOfThrowing(): void
+    public function createDocxInFolderSanitizesStorageRejectionLogsDetailsAndRemovesTempFile(): void
     {
+        $capturedTempPath = null;
+        $storageError = new ResourceException('Internal storage path /var/www/private/rejected', 1757600123);
+
         $storage = self::createStub(ResourceStorage::class);
-        $storage->method('getUid')->willReturn(2);
-        $file = self::createStub(File::class);
-        $file->method('getStorage')->willReturn($storage);
+        $storage->method('checkUserActionPermission')->willReturn(true);
+        $storage->method('addFile')->willReturnCallback(
+            static function (string $localFilePath) use (&$capturedTempPath, $storageError): never {
+                $capturedTempPath = $localFilePath;
+                self::assertFileExists($localFilePath);
+                self::assertSame('PK-docx-bytes', file_get_contents($localFilePath));
+                throw $storageError;
+            },
+        );
+
+        $folder = self::createStub(Folder::class);
+        $folder->method('getStorage')->willReturn($storage);
+        $folder->method('checkActionPermission')->willReturn(true);
+
         $backendUser = self::createStub(BackendUserAuthentication::class);
-        $backendUser->method('isAdmin')->willReturn(false);
-        $storage->method('getEvaluatePermissions')->willReturn(false);
+        $backendUser->method('isAdmin')->willReturn(true);
         $GLOBALS['BE_USER'] = $backendUser;
 
-        self::assertFalse((new DocxFileService(self::createStub(ResourceFactory::class)))->canWrite($file));
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->once())
+            ->method('warning')
+            ->with(
+                'FAL storage rejected DOCX upload for {fileName}: {message}',
+                self::callback(static fn(array $context): bool => ($context['fileName'] ?? '') === 'report.docx'
+                    && ($context['message'] ?? '') === 'Internal storage path /var/www/private/rejected'),
+            );
+
+        $service = new DocxFileService(self::createStub(ResourceFactory::class), $logger);
+
+        try {
+            $service->createDocxInFolder($folder, 'report', 'PK-docx-bytes');
+            self::fail('Expected DocxEditorException.');
+        } catch (DocxEditorException $exception) {
+            self::assertSame('error.storageRejected', $exception->labelKey);
+            self::assertSame(400, $exception->getStatusCode());
+            self::assertSame([], $exception->arguments, 'raw FAL error text must not leak to editors');
+            self::assertSame($storageError, $exception->getPrevious());
+        }
+
+        self::assertIsString($capturedTempPath);
+        self::assertFileDoesNotExist($capturedTempPath);
     }
 
     #[Test]

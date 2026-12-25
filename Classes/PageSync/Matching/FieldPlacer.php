@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Webconsulting\DocxEditor\PageSync\Matching;
 
-use Webconsulting\DocxEditor\PageSync\Document\Block;
 use Webconsulting\DocxEditor\PageSync\Document\Figure;
 use Webconsulting\DocxEditor\PageSync\Document\Heading;
 use Webconsulting\DocxEditor\PageSync\Document\Link;
@@ -21,7 +20,6 @@ use Webconsulting\DocxEditor\PageSync\Matching\Value\LinkValue;
 use Webconsulting\DocxEditor\PageSync\Matching\Value\TableValue;
 use Webconsulting\DocxEditor\PageSync\Matching\Value\TextValue;
 use Webconsulting\DocxEditor\PageSync\Schema\ElementShape;
-use Webconsulting\DocxEditor\PageSync\Schema\FieldInfo;
 use Webconsulting\DocxEditor\PageSync\Schema\FieldKind;
 use Webconsulting\DocxEditor\PageSync\Schema\FieldRole;
 use Webconsulting\DocxEditor\PageSync\Segmentation\PartItem;
@@ -476,24 +474,5 @@ final class FieldPlacer
         }
 
         return false;
-    }
-
-    /**
-     * @param list<Block> $blocks
-     */
-    public static function containsRichStructure(array $blocks): bool
-    {
-        foreach ($blocks as $block) {
-            if (!$block instanceof Paragraph) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    public static function describeField(FieldInfo $field): string
-    {
-        return $field->name;
     }
 }

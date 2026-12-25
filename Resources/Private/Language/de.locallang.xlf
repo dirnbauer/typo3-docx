@@ -243,8 +243,8 @@
     </unit>
     <unit id="error.storageRejected">
       <segment>
-        <source>The storage did not accept the file: %s</source>
-        <target>Der Speicher hat die Datei nicht angenommen: %s</target>
+        <source>The storage did not accept the file.</source>
+        <target>Der Speicher hat die Datei nicht angenommen.</target>
       </segment>
     </unit>
     <unit id="error.notDocxCreated">
