@@ -9,6 +9,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
+
 jobs:
   lint:
     name: Lint + CGL + PHPStan
@@ -25,6 +33,14 @@ jobs:
 
       - name: Validate composer.json
         run: composer validate --strict
+
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
 
       - name: Install dependencies
         run: composer install --no-progress --no-interaction
@@ -57,6 +73,14 @@ jobs:
           extensions: intl, mbstring, zip, dom, sodium
           tools: composer:v2
           coverage: none
+
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
 
       - name: Install dependencies
         run: composer install --no-progress --no-interaction
@@ -99,6 +123,14 @@ jobs:
           extensions: intl, mbstring, mysqli, zip, dom, sodium
           tools: composer:v2
           coverage: none
+
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
 
       - name: Install dependencies
         run: composer install --no-progress --no-interaction
