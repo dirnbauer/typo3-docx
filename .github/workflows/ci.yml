@@ -43,7 +43,12 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-progress --no-interaction
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-progress --no-interaction --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Audit dependencies
         run: composer audit
@@ -59,6 +64,7 @@ jobs:
 
   unit:
     name: Unit tests (PHP ${{ matrix.php }})
+    needs: lint
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -83,13 +89,19 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-progress --no-interaction
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-progress --no-interaction --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Unit tests
         run: composer test:unit
 
   functional:
     name: Functional tests (PHP ${{ matrix.php }}, MariaDB 10.11)
+    needs: lint
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -133,7 +145,12 @@ jobs:
             composer-files-${{ runner.os }}-
 
       - name: Install dependencies
-        run: composer install --no-progress --no-interaction
+        run: |
+          for attempt in 1 2 3; do
+            composer install --no-progress --no-interaction --prefer-dist && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Install ImageMagick (the picture tests scale with TYPO3's image processing)
         run: command -v convert || (sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick)
